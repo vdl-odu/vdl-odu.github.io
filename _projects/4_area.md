@@ -3,6 +3,8 @@ layout: page
 title: "AI for competency and learning engineering" # [TODO: Katie] draft title, confirm or edit
 description: "[TODO: Katie] One-line summary"
 importance: 4
+card_image: # [TODO: Katie] e.g. /assets/img/research/area-N.jpg (3:2 landscape, at least 1200x800)
+card_alt: "" # [TODO: Katie] one sentence describing the image
 related_publications: false
 ---
 

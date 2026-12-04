@@ -3,6 +3,8 @@ layout: page
 title: "Cyber-physical resilience and autonomy testbeds" # [TODO: Katie] draft title, confirm or edit
 description: "[TODO: Katie] One-line summary"
 importance: 1
+card_image: # [TODO: Katie] e.g. /assets/img/research/area-N.jpg (3:2 landscape, at least 1200x800)
+card_alt: "" # [TODO: Katie] one sentence describing the image
 related_publications: false
 ---
 

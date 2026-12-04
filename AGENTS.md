@@ -23,5 +23,6 @@ This is the Valkyrie Defense Lab website, built on al-folio v1.2. Read `WEBSITE_
 ## Local overrides
 
 - `_layouts/bib.liquid` overrides the al_folio_core 1.0.15 layout to style lab authors by role (`_data/lab_members.yml`, colors in `_includes/lab_author_styles.liquid`). When upgrading al_folio_core, re-copy the new layout and reapply the marked block.
+- `_includes/header.liquid` overrides the al_folio_core 1.0.15 header so the navbar search control is the magnifying-glass icon only (no "ctrl k" label). When upgrading al_folio_core, re-copy the new header and reapply that one block.
 
 The upstream al-folio documentation is in `docs/`.
