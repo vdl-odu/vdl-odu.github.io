@@ -1,0 +1,100 @@
+{%- comment -%}
+Research area cards, used on Home and Research.
+Titles, summaries and images come from _projects/N_area.md (title, description, card_image, card_alt).
+Parameters: show_summary (true to show the description), heading (h2 or h3, default h3).
+{%- endcomment -%}
+{% assign heading = include.heading | default: "h3" %}
+<style>
+  .vdl-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin: 0 0 2rem;
+  }
+  @media (max-width: 991px) { .vdl-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 575px) { .vdl-cards { grid-template-columns: 1fr; } }
+
+  a.vdl-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--global-divider-color, rgba(128, 128, 128, 0.3));
+    border-radius: 10px;
+    background: var(--global-card-bg-color, transparent);
+    color: var(--global-text-color, inherit);
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  a.vdl-card:hover,
+  a.vdl-card:focus-visible {
+    transform: translateY(-6px);
+    border-color: var(--global-theme-color, #2698ba);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+    text-decoration: none;
+  }
+  a.vdl-card:focus-visible { outline: 3px solid var(--global-theme-color, #2698ba); outline-offset: 2px; }
+
+  .vdl-card-media { aspect-ratio: 3 / 2; overflow: hidden; }
+  .vdl-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+  }
+  a.vdl-card:hover .vdl-card-media img,
+  a.vdl-card:focus-visible .vdl-card-media img { transform: scale(1.06); }
+
+  /* Shown until Katie supplies an image for the area */
+  .vdl-card-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #ffffff;
+    background: linear-gradient(135deg, #0b2545 0%, #134074 55%, #2698ba 100%);
+  }
+
+  .vdl-card-body { padding: 1rem 1.1rem 1.25rem; }
+  .vdl-card-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--global-theme-color, #2698ba);
+    margin-bottom: 0.35rem;
+  }
+  .vdl-card-title { font-size: 1.1rem; font-weight: 700; line-height: 1.3; margin: 0; }
+  .vdl-card-summary { font-size: 0.9rem; line-height: 1.5; margin: 0.6rem 0 0; opacity: 0.85; }
+
+  @media (prefers-reduced-motion: reduce) {
+    a.vdl-card, .vdl-card-media img { transition: none; }
+    a.vdl-card:hover, a.vdl-card:focus-visible { transform: none; }
+    a.vdl-card:hover .vdl-card-media img { transform: none; }
+  }
+
+</style>
+
+<div class="vdl-cards">
+{% assign areas = site.projects | sort: "importance" %}
+{% for area in areas %}
+  <a class="vdl-card" href="{{ area.url | relative_url }}">
+    <div class="vdl-card-media">
+      {% if area.card_image %}
+        <img src="{{ area.card_image | relative_url }}" alt="{{ area.card_alt | escape }}" loading="lazy">
+      {% else %}
+        <div class="vdl-card-placeholder" aria-hidden="true">[TODO: Katie] image</div>
+      {% endif %}
+    </div>
+    <div class="vdl-card-body">
+      <div class="vdl-card-label">Direction {{ forloop.index }}</div>
+      <{{ heading }} class="vdl-card-title">{{ area.title }}</{{ heading }}>
+      {% if include.show_summary and area.description %}<p class="vdl-card-summary">{{ area.description }}</p>{% endif %}
+    </div>
+  </a>
+{% endfor %}
+</div>
